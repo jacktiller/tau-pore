@@ -1,7 +1,7 @@
 {
   "name": "Tau at the nuclear pore",
   "short_name": "Tau Pore",
-  "description": "A one-minute cartoon story about tau at the nuclear pore, with a short quiz.",
+  "description": "Interactive companion to Jack Tiller's ISP 2026 poster on tau and Nup98 at the nuclear pore.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
