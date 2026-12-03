@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Tau Pore">
-<meta name="description" content="A one-minute cartoon story about tau at the nuclear pore, with a short quiz.">
+<meta name="description" content="Interactive companion to Jack Tiller's ISP 2026 poster on tau and Nup98 at the nuclear pore.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -44,6 +44,7 @@ h2{font-size:clamp(25px,7.2vw,32px);line-height:1.12;margin:4px 0 10px;font-weig
 .sub b{color:var(--ink)}
 .muted{color:var(--muted)}
 footer{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding-top:6px}
+footer .btn{white-space:nowrap}
 .btn{min-height:56px;min-width:56px;padding:0 22px;border-radius:16px;border:2px solid #3a4a70;background:var(--panel2);color:var(--ink);
   font-weight:700;font-size:19px;line-height:1;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s;text-decoration:none}
 .btn:active{transform:scale(.97)}
@@ -138,27 +139,32 @@ svg text{font-family:inherit}
 @keyframes float{50%{transform:translateY(-6px)}}
 .ringp{animation:ringp 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ringp{50%{transform:scale(1.04);opacity:.85}}
-/* cards (why it matters, about) */
+/* cards (facts, about) */
 .pad{padding:2px 2px 20px}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
 .card .big{font-size:36px;font-weight:900;line-height:1;letter-spacing:-.02em;background:linear-gradient(90deg,#9cc0ff,var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
 .card .big.sm{font-size:28px;line-height:1.05}
 .card p{margin:6px 0 2px;font-size:17px;line-height:1.35;color:#d4ddeb}
+.card p b{color:var(--ink)}
 .src{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#9cc0ff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .note{font-size:16px;color:var(--muted);margin:2px 0 6px;line-height:1.35}
-/* quiz */
-.qtop{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.qq{font-size:clamp(22px,6.2vw,27px);line-height:1.2;font-weight:800;margin:8px 0 4px}
-.opt{display:block;width:100%;min-height:58px;padding:12px 16px;text-align:left;font-weight:700;font-size:18px;line-height:1.25;font-family:inherit;border-radius:16px;border:2px solid #3a4a70;background:var(--panel2);color:var(--ink);margin-top:10px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
-.opt:active{transform:scale(.98)}
-.opt.right{border-color:#5fd38a;background:#12351f}
-.opt.wrong{border-color:var(--neg);background:#3a1a1c}
-.opt[disabled]{pointer-events:none}
-.opt.faded{opacity:.5}
-.fb{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:17px;line-height:1.35;background:var(--panel);border:2px solid var(--line);display:none}
-.fb.show{display:block}
-.fb.good{border-color:#5fd38a}.fb.try{border-color:#f2b417}
-.score{font-size:56px;font-weight:900;line-height:1;margin:6px 0}
+/* one-tap feedback on the final screen */
+.survey{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 14px 16px;margin:0 0 12px}
+.survey h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.survey .ask{margin:2px 0 10px;font-size:16px;line-height:1.3;color:var(--muted)}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rate{min-height:52px;padding:8px 10px;border-radius:14px;border:2px solid #3a4a70;background:var(--panel2);color:var(--ink);font:inherit;font-weight:700;font-size:16px;line-height:1.15;cursor:pointer}
+.rate.on{border-color:var(--pink);background:#2a1c33;color:#ffd6ea}
+.rate:active{transform:scale(.98)}
+.survey textarea{display:block;width:100%;margin-top:10px;min-height:64px;max-height:140px;resize:vertical;border-radius:14px;border:2px solid #3a4a70;background:#0e1628;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;padding:10px 12px}
+.survey textarea::placeholder{color:#7e8da8}
+.survey .btn{width:100%;margin-top:10px}
+.survey .err{margin:8px 0 0}
+.thanks-fb{text-align:center;padding:14px 8px 6px}
+.thanks-fb b{display:block;font-size:22px;margin-bottom:4px}
+.thanks-fb span{display:block;font-size:17px;line-height:1.35;color:#d4ddeb}
+.clink.feature{border-color:#8d74d6;background:#1b1733;margin-top:0;margin-bottom:12px}
+.clink.feature b{color:#efe7ff}
 /* about */
 .me{display:flex;gap:14px;align-items:center}
 .avatar{flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#4c8dff,#b39cff);color:#0b1220;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}
@@ -174,7 +180,7 @@ svg text{font-family:inherit}
 .acts .btn{flex:1}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 /* narrow phones */
-@media (max-width:374px){.btn{font-size:18px;padding:0 14px}.sub{font-size:17px}.heads{height:150px}}
+@media (max-width:374px){.btn{font-size:18px;padding:0 14px}.sub{font-size:17px}.heads{height:150px}.rate{font-size:15px;padding:8px 6px}}
 /* landscape (and short) screens: text left, drawing right, tighter chrome */
 @media (orientation:landscape) and (max-height:520px){
   #app{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}
@@ -194,11 +200,18 @@ svg text{font-family:inherit}
   .landing .btn{width:auto}
   .take svg{max-height:30vh}
   .take h1{font-size:28px}
-  .score{font-size:44px}
+  .survey{padding:8px 10px 10px}
+  .survey h3{font-size:18px}
+  .survey .ask{margin:0 0 6px}
+  .rates{gap:6px}
+  .rate{min-height:36px;padding:4px 8px}
+  .survey textarea{min-height:36px;margin-top:6px}
+  .survey .btn{margin-top:6px}
 }
 /* a little more room on big-ish phones */
 @media (min-width:410px) and (orientation:portrait){.sub{font-size:19px}}
 @media (min-width:520px) and (orientation:portrait){#app{padding-left:max(48px,env(safe-area-inset-left));padding-right:max(48px,env(safe-area-inset-right))}}
+@media (min-width:800px){.pad{max-width:680px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
@@ -219,7 +232,7 @@ svg text{font-family:inherit}
       </svg>
       <div class="tx">
         <h1>Tau at the<br>nuclear pore</h1>
-        <p class="sub">A one-minute cartoon about a brain protein that gets stuck, plus a quick quiz.</p>
+        <p class="sub">A one-minute cartoon about a brain protein that gets stuck.</p>
         <button class="btn primary" id="start">Start ▶</button>
         <div class="by">Jack Tiller · UTMB</div>
         <div class="by" style="margin-top:2px">Tap the sides, swipe, or use the buttons.</div>
@@ -365,31 +378,49 @@ svg text{font-family:inherit}
       </div>
     </section>
 
-    <!-- 8 WHY IT MATTERS -->
-    <section class="screen why" data-tapnav>
+    <!-- 8 LGBTQ+ & ALZHEIMER'S -->
+    <section class="screen lgbtq" data-tapnav aria-label="LGBTQ+ and Alzheimer's disease">
       <div class="pad">
-        <h2>Why it <span style="color:var(--pink)">matters</span></h2>
-        <div class="card"><div class="big">7.4 million</div>
-          <p>Americans age 65 and older are living with Alzheimer’s (2026 estimate). That is about 1 in 9 people in that age group.</p>
-          <a class="src" href="https://www.alz.org/alzheimers-dementia/facts-figures" target="_blank" rel="noopener">Source: Alzheimer’s Association, Facts and Figures ↗</a></div>
-        <div class="card"><div class="big">1 in 3</div>
-          <p>older Americans dies with Alzheimer’s or another dementia.</p>
-          <a class="src" href="https://www.alz.org/alzheimers-dementia/facts-figures" target="_blank" rel="noopener">Source: Alzheimer’s Association, Facts and Figures ↗</a></div>
-        <div class="card"><div class="big sm">Tangles track symptoms</div>
-          <p>Tau builds up into tangles inside neurons. In autopsy studies, tangles line up with how bad memory and thinking problems were more closely than amyloid plaques do.</p>
-          <a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2692822/" target="_blank" rel="noopener">Source: Nelson, Braak &amp; Markesbery, 2009 ↗</a></div>
+        <h2>LGBTQ+ &amp; <span style="color:var(--pink)">Alzheimer’s Disease</span></h2>
+        <p class="sub">What our community should know.</p>
+        <div class="card"><div class="big">29%</div>
+          <p>LGBTQ+ adults are 29% more likely to report subjective cognitive decline compared to non-LGBTQ peers.</p></div>
+        <div class="card"><div class="big">2× / 4×</div>
+          <p>Older LGBTQ+ adults are 2× more likely to live alone and 4× more likely to have no children for future caregiving. Social isolation increases dementia risk by <b>50%</b> and disproportionately impacts LGBTQ+ people.</p></div>
+        <div class="card"><div class="big">40%</div>
+          <p>About 40% of LGBTQ+ older adults report discrimination from healthcare providers. That is a major reason for delayed diagnosis.</p></div>
+        <p class="note">Highlights from Alzheimer’s Association and SAGE resources for LGBTQ+ older adults.</p>
+        <a class="clink" href="https://www.alz.org/lgbt" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg></span>
+          <span class="txt"><b>Alzheimer’s Association LGBTQ+ resources</b><span>alz.org/lgbt</span></span>
+        </a>
+        <a class="clink" href="https://www.sageusa.org" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg></span>
+          <span class="txt"><b>SAGE (Services &amp; Advocacy for GLBT Elders)</b><span>sageusa.org</span></span>
+        </a>
       </div>
     </section>
 
-    <!-- 9 QUIZ -->
-    <section class="screen quiz" aria-label="Quick quiz">
-      <div class="pad" id="quiz"></div>
-    </section>
-
-    <!-- 10 ABOUT -->
-    <section class="screen about" aria-label="About and learn more">
+    <!-- 9 ABOUT -->
+    <section class="screen about" aria-label="About, feedback, and learn more">
       <div class="pad">
         <h2>About &amp; learn more</h2>
+        <div class="survey" id="survey">
+          <h3>How was this?</h3>
+          <p class="ask">Tap one. A comment is optional.</p>
+          <div class="rates" role="group" aria-label="How was this?">
+            <button type="button" class="rate" data-rate="Loved it" aria-pressed="false">Loved it</button>
+            <button type="button" class="rate" data-rate="Helpful" aria-pressed="false">Helpful</button>
+            <button type="button" class="rate" data-rate="A bit confusing" aria-pressed="false">A bit confusing</button>
+            <button type="button" class="rate" data-rate="Too technical" aria-pressed="false">Too technical</button>
+          </div>
+          <textarea id="survey-note" maxlength="500" rows="2" placeholder="Optional comment" aria-label="Optional comment" autocomplete="off"></textarea>
+          <button type="button" class="btn primary" id="survey-send" disabled>Submit</button>
+        </div>
+        <a class="clink feature" href="https://github.com/jacktiller/tau-nup-charge-plots" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .3A12 12 0 0 0 8.2 23.7c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></span>
+          <span class="txt"><b>Tau–Nup98 Charge Profile Code &amp; Data (GitHub)</b><span>github.com/jacktiller/tau-nup-charge-plots</span></span>
+        </a>
         <div class="card">
           <div class="me"><div class="avatar" aria-hidden="true">JT</div>
             <div><div class="nm">Jack Tiller</div>
@@ -427,6 +458,9 @@ svg text{font-family:inherit}
 
 <script>
 "use strict";
+/* Paste Jack's keys on the next two lines before merge. Leave a value blank to skip that network call. */
+const WEB3FORMS_ACCESS_KEY = "";
+const GOATCOUNTER_SITE = "";
 const Q=new URLSearchParams(location.search);
 const SHOT=Q.has("shot");if(SHOT)document.documentElement.classList.add("shot");
 const NS="http://www.w3.org/2000/svg";
@@ -467,42 +501,79 @@ buildNeuron(document.getElementById("neuron1"),false);buildNeuron(document.getEl
 buildMT(document.getElementById("mt1"));buildMT(document.getElementById("mt2"));
 buildTaus(document.querySelector(".s1 .taus"),false);buildTaus(document.querySelector(".s2 .taus"),true);
 
-/* ---------- quiz ---------- */
-const QUIZ=[
- {q:"What does tau normally do in a brain cell?",o:["It makes energy for the cell","It holds microtubules (the cell’s tracks) together","It copies the DNA"],a:1,
-  yes:"Yes! Tau helps hold the microtubule tracks together.",no:"Not quite. Tau’s usual job is to hold the microtubule tracks together."},
- {q:"What happens when phosphates get added to tau?",o:["Tau lets go of the microtubule","Tau grips the microtubule tighter","Nothing changes"],a:0,
-  yes:"Right! Phosphate tags make tau let go.",no:"Not quite. Phosphate tags make tau let go of the microtubule."},
- {q:"Tau and Nup98 are both positive, and like charges repel. So what else seems to matter for sticking?",o:["Only the total amount of charge","The color of the protein","Where the charge sits"],a:2,
-  yes:"Exactly! Location matters, not just the amount of charge.",no:"Close! It’s where the charge sits, not just how much there is."}
-];
-const QS={i:0,score:0,answered:false,done:false};
-const quizEl=document.getElementById("quiz");
-function renderQuiz(){
-  quizEl.innerHTML="";const D=(h)=>{const d=document.createElement("div");d.innerHTML=h;return d;};
-  if(QS.done){
-    const msg=QS.score===3?"Perfect! You’ve got the whole story.":QS.score===2?"Nice work!":"Good try! The story is worth another look.";
-    quizEl.appendChild(D(`<h2>Quick <span style="color:var(--pink)">quiz</span></h2><div class="card" style="text-align:center"><div class="muted" style="font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Your score</div><div class="score">${QS.score} / ${QUIZ.length}</div><p style="font-size:19px;font-weight:700;color:var(--ink)">${msg}</p></div>`));
-    const a=D(`<div class="acts"><button class="btn" id="qretry">↺ Try again</button><button class="btn primary" id="qnext">About me ▶</button></div>`);quizEl.appendChild(a);
-    a.querySelector("#qretry").onclick=e=>{e.stopPropagation();Object.assign(QS,{i:0,score:0,answered:false,done:false});renderQuiz();updateNav();};
-    a.querySelector("#qnext").onclick=e=>{e.stopPropagation();go(cur+1);};
-    return;}
-  const q=QUIZ[QS.i];
-  quizEl.appendChild(D(`<div class="qtop"><span>Quick quiz</span><span>${QS.i+1} of ${QUIZ.length}</span></div><div class="qq">${q.q}</div>`));
-  const btns=[];
-  q.o.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;btns.push(b);quizEl.appendChild(b);
-    b.onclick=e=>{e.stopPropagation();if(QS.answered)return;QS.answered=true;const ok=k===q.a;if(ok)QS.score++;
-      btns.forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("right");else if(j===k)x.classList.add("wrong");else x.classList.add("faded");});
-      fb.className="fb show "+(ok?"good":"try");fb.textContent=(ok?"✓ ":"")+(ok?q.yes:q.no);nb.style.display="inline-flex";updateNav();
-      if(!SHOT)nb.scrollIntoView({block:"nearest",behavior:"smooth"});};});
-  const fb=document.createElement("div");fb.className="fb";fb.setAttribute("aria-live","polite");quizEl.appendChild(fb);
-  const nb=document.createElement("button");nb.className="btn primary";nb.style.cssText="display:none;width:100%;margin-top:12px";nb.textContent=QS.i===QUIZ.length-1?"See my score ▶":"Next question ▶";quizEl.appendChild(nb);
-  nb.onclick=e=>{e.stopPropagation();if(QS.i===QUIZ.length-1)QS.done=true;else QS.i++;QS.answered=false;renderQuiz();updateNav();quizEl.parentElement.scrollTop=0;};
+/* ---------- feedback + visit count ---------- */
+function showSurveyThanks(box){
+  box.innerHTML='<div class="thanks-fb" role="status"><b>Thank you.</b><span>Your feedback helps me make the next version clearer.</span></div>';
+}
+function showSurveyError(box){
+  let err=box.querySelector(".err");
+  if(err) return;
+  err=document.createElement("p");
+  err.className="note err";
+  err.setAttribute("role","status");
+  err.textContent="Could not send just now. Please try again.";
+  box.appendChild(err);
+}
+function wireSurvey(){
+  const box=document.getElementById("survey");
+  const send=document.getElementById("survey-send");
+  const note=document.getElementById("survey-note");
+  if(!box||!send||!note) return;
+  let picked="";
+  box.querySelectorAll(".rate").forEach(btn=>{
+    btn.addEventListener("click",e=>{
+      e.stopPropagation();
+      picked=btn.getAttribute("data-rate")||"";
+      box.querySelectorAll(".rate").forEach(b=>{
+        const on=b===btn;
+        b.classList.toggle("on",on);
+        b.setAttribute("aria-pressed",on?"true":"false");
+      });
+      send.disabled=false;
+    });
+  });
+  send.addEventListener("click",async e=>{
+    e.stopPropagation();
+    if(!picked||send.disabled) return;
+    send.disabled=true;
+    const comment=note.value.trim();
+    const key=(WEB3FORMS_ACCESS_KEY||"").trim();
+    if(!key){showSurveyThanks(box);return;}
+    try{
+      const res=await fetch("https://api.web3forms.com/submit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json",Accept:"application/json"},
+        body:JSON.stringify({
+          access_key:key,
+          subject:"Tau Pore poster feedback",
+          from_name:"Tau Pore poster",
+          rating:picked,
+          message:comment||"(no comment)"
+        })
+      });
+      let data=null;
+      try{data=await res.json();}catch(err){data=null;}
+      if(!res.ok||!data||data.success!==true){send.disabled=false;showSurveyError(box);return;}
+      showSurveyThanks(box);
+    }catch(err){
+      send.disabled=false;
+      showSurveyError(box);
+    }
+  });
+}
+function loadGoatCounter(site){
+  site=(site||"").trim();
+  if(!site) return;
+  const s=document.createElement("script");
+  s.async=true;
+  s.src="//gc.zgo.at/count.js";
+  s.dataset.goatcounter="https://"+site+".goatcounter.com/count";
+  document.head.appendChild(s);
 }
 
 /* ---------- navigation ---------- */
 const SCREENS=[...document.querySelectorAll(".screen")];
-const LAST=SCREENS.length-1, STORY_END=7, QUIZ_I=9;
+const LAST=SCREENS.length-1, STORY_END=7;
 const appEl=document.getElementById("app"),barsEl=document.getElementById("bars"),countEl=document.getElementById("count");
 const nextB=document.getElementById("next"),backB=document.getElementById("back"),hintEl=document.getElementById("hint");
 let cur=0,beat=0,hintT=null,hintShown=false;
@@ -520,7 +591,7 @@ function updateNav(){
   countEl.textContent=cur>0?`${cur} / ${LAST}`:"";
   [...barsEl.children].forEach((b,i)=>{b.className="bar"+(i+1===cur?" on":i+1<cur?" done":"");});
   backB.disabled=cur===0;
-  const lbl=cur===STORY_END?"Why it matters ▶":cur===QUIZ_I&&!QS.done?"Skip quiz ▶":"Next ▶";
+  const lbl=cur===STORY_END?"LGBTQ+ facts ▶":"Next ▶";
   nextB.textContent=lbl;nextB.style.visibility=cur===LAST?"hidden":"visible";
   }
 function showHint(){hintEl.classList.remove("show");nextB.classList.remove("pulse");clearTimeout(hintT);
@@ -541,7 +612,7 @@ function step(d){const sec=SCREENS[cur];
 nextB.onclick=e=>{e.stopPropagation();step(1);};
 backB.onclick=e=>{e.stopPropagation();step(-1);};
 document.getElementById("start").onclick=e=>{e.stopPropagation();go(1);};
-document.getElementById("again").onclick=e=>{e.stopPropagation();Object.assign(QS,{i:0,score:0,answered:false,done:false});renderQuiz();go(0);};
+document.getElementById("again").onclick=e=>{e.stopPropagation();go(0);};
 /* tap zones on story screens: left 40% = back, right 60% = forward. Buttons and links are ignored. */
 let lastSwipe=0;
 SCREENS.forEach(s=>{if(s.hasAttribute("data-tapnav"))s.addEventListener("click",e=>{
@@ -550,20 +621,19 @@ SCREENS.forEach(s=>{if(s.hasAttribute("data-tapnav"))s.addEventListener("click",
   const r=document.getElementById("main").getBoundingClientRect();
   step((e.clientX-r.left)<r.width*0.4?-1:1);});});
 let sx=null,sy=null;const mainEl=document.getElementById("main");
-mainEl.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+mainEl.addEventListener("touchstart",e=>{if(e.target.closest("textarea,input,button,a,select,label")){sx=null;return;}sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
 mainEl.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
   if(Math.abs(dx)>50&&Math.abs(dx)>1.6*Math.abs(dy)){lastSwipe=Date.now();step(dx<0?1:-1);}sx=null;},{passive:true});
-document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("button,a"))if(e.key===" "||e.key==="Enter")return;
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("textarea,input,select"))return;
+  if(e.target.closest&&e.target.closest("button,a"))if(e.key===" "||e.key==="Enter")return;
   if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
 
 /* ---------- init ---------- */
-renderQuiz();
-/* test URLs: ?s=0..10 jumps to a screen (&beat=2 for the second charge beat, &shot freezes animations,
-   &qi=0..2 and &qa=0..2 preview a quiz question/answer, &qdone=N preview the score) */
+wireSurvey();
+loadGoatCounter(GOATCOUNTER_SITE);
+/* test URLs: ?s=0..9 jumps to a screen, &beat=2 shows the second charge beat, &shot freezes animations */
 {const s=Q.has("s")?+Q.get("s"):0;go(s);
- if(Q.get("beat")==="2")setBeat(1);
- if(Q.has("qdone")){Object.assign(QS,{done:true,score:+Q.get("qdone")});renderQuiz();updateNav();}
- else if(Q.has("qi")){QS.i=+Q.get("qi");renderQuiz();if(Q.has("qa")){const o=quizEl.querySelectorAll(".opt");o[+Q.get("qa")].click();}}}
+ if(Q.get("beat")==="2")setBeat(1);}
 /* offline: register the service worker (needs https or localhost; skipped for file://) */
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
